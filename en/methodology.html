@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How we count · Mastaba</title>
+<meta name="description" content="The rules of the Mastaba chart: how we rank Arabic podcasts every week from public YouTube numbers.">
+<meta name="theme-color" content="#1B1A2E">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800;900&family=IBM+Plex+Mono:wght@500&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{--night:#1B1A2E;--night2:#26253D;--night3:#34334F;--lamp:#E8A33D;--stone:#F2E6CF;--mist:#A9A2BC;
+    --kufi:"Reem Kufi","Alexandria",system-ui,sans-serif;--sans:"Alexandria","Segoe UI",Tahoma,system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--night);color:var(--stone);font-family:var(--sans);font-size:17px;line-height:1.8}
+  a{color:var(--lamp);text-underline-offset:4px;overflow-wrap:anywhere}
+  a:focus-visible{outline:2px solid var(--lamp);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .mono{font-family:var(--mono);font-weight:500;direction:ltr;unicode-bidi:isolate}
+  .bench-ico{display:block;flex:none}
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding-block:14px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--kufi);font-weight:700;font-size:24px;line-height:1;color:var(--stone);text-decoration:none;min-height:44px}
+  .brand .bench-ico{width:34px;height:26px}
+  .back{color:var(--mist);text-decoration:none;font-size:15px;font-weight:500;padding-block:12px}
+  .back:hover{color:var(--stone)}
+  .topnav{display:flex;gap:22px}
+  .page-hero{background:radial-gradient(70% 90% at 50% 0%,rgba(232,163,61,.13),rgba(232,163,61,0) 70%),var(--night);border-bottom:1px solid var(--night3)}
+  .doc{max-width:760px;margin:0 auto;padding:0 20px 24px}
+  .doc h1{font-weight:900;font-size:clamp(36px,8.6vw,54px);line-height:1.3;margin:28px 0 6px}
+  .doc .updated{color:var(--mist);margin:0 0 30px;font-size:15px}
+  /* the static pages (methodology, privacy, terms): room under the h1 for the heading
+     font's descenders. main.doc.chart pages (charts, shows, 404) share this sheet and keep theirs */
+  main.doc:not(.chart) h1{line-height:1.45;margin-bottom:14px}
+  .doc .ar{background:var(--night2);border:1px solid var(--night3);border-radius:20px;padding:22px 22px 12px;margin:0 0 8px;font-size:17.5px}
+  .doc .ar p{margin:0 0 12px}
+  .doc .en{direction:ltr;text-align:left;margin-top:40px;padding-top:6px}
+  .doc .en h2{font-family:var(--sans);font-size:clamp(26px,5.4vw,34px);font-weight:800;letter-spacing:-.01em;line-height:1.25;margin:0 0 14px;padding-bottom:16px;border-bottom:1px solid var(--night3)}
+  .doc .en h3{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--lamp);margin:34px 0 6px;line-height:1.5}
+  .doc .en p,.doc .en li{max-width:66ch;font-size:16.5px;line-height:1.75}
+  .doc .en p{margin:0 0 12px}
+  .doc .en ul{padding-left:0;margin:0 0 12px;list-style:none}
+  .doc .en li{position:relative;padding-left:22px;margin-bottom:8px}
+  .doc .en li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--lamp)}
+  footer{border-top:1px solid var(--night3);margin-top:64px;padding:40px 0 48px;color:var(--mist);font-size:15px}
+  .foot{display:flex;flex-direction:column;gap:22px}
+  .foot-brand{display:flex;align-items:center;gap:12px}
+  .foot-brand .bench-ico{width:40px;height:30px}
+  .foot-brand .w{font-family:var(--kufi);font-weight:700;font-size:26px;color:var(--stone);line-height:1}
+  .foot-brand .mono{color:var(--lamp);font-size:14px;margin-inline-start:4px}
+  .foot nav{display:flex;flex-wrap:wrap;gap:4px 26px}
+  .foot nav a{color:var(--stone);text-decoration:none;padding-block:10px}
+  .foot nav a:hover,.foot nav a[aria-current]{color:var(--lamp)}
+  .foot small{font-size:13.5px}
+  @media (min-width:760px){.foot{flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap}}
+  .doc .lead{font-size:19px;margin:0 0 8px}
+  .doc h2{font-weight:800;font-size:clamp(22px,5vw,26px);line-height:1.4;margin:40px 0 10px}
+  .doc h2::before{content:"";display:block;width:44px;height:4px;border-radius:2px;background:var(--lamp);margin-bottom:14px}
+  .doc p{margin:0 0 12px}
+  .doc main-ul,.doc .list{padding:0;margin:0 0 12px;list-style:none}
+  .doc .list li{position:relative;padding-inline-start:22px;margin-bottom:8px}
+  .doc .list li::before{content:"";position:absolute;inset-inline-start:2px;top:.75em;width:7px;height:7px;border-radius:50%;background:var(--lamp)}
+  .doc .box{background:var(--night2);border:1px solid var(--night3);border-radius:20px;padding:20px 22px 10px;margin:14px 0}
+  .doc .rule{color:var(--lamp);font-weight:800}
+  .doc .tags{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px;padding:0;list-style:none}
+  .doc .tags li{background:var(--night2);border:1px solid var(--night3);border-radius:999px;padding:4px 14px}
+  .doc .up{color:#7FD1B9}.doc .down{color:#EF8A74}.doc .tags .same{color:rgba(242,230,207,.55)}.doc .tags .streak{color:var(--lamp)}
+  .doc .cta{display:inline-block;background:var(--lamp);color:var(--night);font-weight:800;text-decoration:none;border-radius:999px;padding:12px 26px;min-height:44px}
+  .doc .log li{color:var(--mist)} .doc .log b{color:var(--stone)}
+
+  /* moved from the home page: the glossary and the two diagrams, scoped so
+     they never touch the chart pages that share this stylesheet */
+  .glossary .vocab{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin:14px 0 8px}
+  .glossary .term{background:var(--night2);border:1px solid var(--night3);border-radius:20px;padding:22px 22px 20px}
+  .glossary .term .tok{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;line-height:1.35;margin-bottom:6px}
+  .glossary .term p{margin:0;color:var(--mist);font-size:15.5px;line-height:1.75}
+  .glossary .term.feature{background:var(--lamp);border-color:var(--lamp);color:var(--night);display:flex;align-items:center;gap:22px}
+  .glossary .term.feature .bench-ico{width:68px;height:51px}
+  .glossary .term.feature .tok{font-size:clamp(24px,5.2vw,30px);font-weight:900}
+  .glossary .term.feature p{color:#2E2616;font-weight:500}
+  .glossary .up{color:var(--up)} .glossary .down{color:var(--down)}
+  .glossary .tok .arrow{width:16px;height:13px}
+  .glossary .new{font-size:13px;font-weight:800;color:var(--lamp);border:1.5px solid var(--lamp);border-radius:5px;padding:1px 6px;line-height:1.55}
+  @media (min-width:640px){.glossary .vocab{grid-template-columns:repeat(2,minmax(0,1fr))}.glossary .term.feature{grid-column:span 2}}
+  .mviz .viz{margin:14px 0 22px;background:var(--night2);border-radius:16px;padding:18px 16px 14px}
+  .mviz .viz-cap{font-size:12.5px;color:var(--mist);margin:10px 0 0;line-height:1.6}
+  .mviz .win{position:relative;height:74px;margin-top:26px}
+  .mviz .win-line{position:absolute;inset-inline:0;top:34px;height:2px;background:repeating-linear-gradient(to left,var(--night3) 0 6px,transparent 6px 11px)}
+  .mviz .win-in{position:absolute;inset-inline-start:0;width:75%;top:22px;height:26px;border-radius:13px;background:rgba(232,163,61,.14);border:1.5px solid var(--lamp)}
+  .mviz .win i{position:absolute;top:28px;width:14px;height:14px;border-radius:50%;background:var(--lamp);inset-inline-start:var(--p);margin-inline-start:-7px}
+  .mviz .win i.old{background:transparent;border:2px dashed var(--mist)}
+  .mviz .win .lbl{position:absolute;top:-2px;font-size:12px;font-weight:700;color:var(--stone);line-height:1.4;white-space:nowrap}
+  .mviz .win .lbl.today{inset-inline-start:0}
+  .mviz .win .lbl.edge{inset-inline-start:75%;transform:translateX(50%)}
+  html[lang=en] .mviz .win .lbl.edge{transform:translateX(-50%)}
+  .mviz .win .lbl.older{inset-inline-end:0;color:var(--mist);font-weight:500}
+  .mviz .win .tick{position:absolute;inset-inline-start:75%;top:17px;width:2px;height:36px;background:var(--lamp);margin-inline-start:-1px}
+  .mviz .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--mist);line-height:1.5}
+  .mviz .legend span{display:inline-flex;align-items:center;gap:7px}
+  .mviz .legend i{width:11px;height:11px;border-radius:50%;background:var(--lamp);display:inline-block}
+  .mviz .legend i.old{background:transparent;border:2px dashed var(--mist)}
+  .mviz .bars{display:grid;gap:16px}
+  .mviz .bars .who{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:700;margin-bottom:6px}
+  .mviz .bars .who em{font-style:normal;display:inline-flex;align-items:center;gap:5px}
+  .mviz .bars .who em.up{color:var(--up)}
+  .mviz .bars .who em svg{width:11px;height:9px}
+  .mviz .bar{position:relative;height:12px;border-radius:6px;background:var(--night3);margin-bottom:5px}
+  .mviz .bar b{position:absolute;inset-block:0;inset-inline-start:0;border-radius:6px;width:var(--w)}
+  .mviz .bar.norm b{background:var(--mist);opacity:.55}
+  .mviz .bar.week b{background:var(--lamp)}
+  .mviz .bar.week.hot b{background:var(--up)}
+  .mviz .bars .k{display:flex;gap:16px;font-size:12px;color:var(--mist)}
+  .mviz .bars .k span{display:inline-flex;align-items:center;gap:6px}
+  .mviz .bars .k i{width:14px;height:6px;border-radius:3px;display:inline-block;background:var(--mist);opacity:.55}
+  .mviz .bars .k i.w{background:var(--lamp);opacity:1}
+</style>
+<meta property="og:title" content="How we count · Mastaba">
+<meta property="og:description" content="The rules of the Mastaba chart: how we rank Arabic podcasts every week from public YouTube numbers.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<style>
+  html[lang=en] .hc-list .who{text-align:left}
+  html[lang=en] .hc-list .rank{font-family:var(--sans)}
+  html[lang=en] .ticker-track{animation-name:tick-en}
+  @keyframes tick-en{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  html[lang=en] .win .lbl.edge{transform:translateX(-50%)}
+  html[lang=en] .road li::before{content:counter(r)}
+  html[lang=en] .doc>.en{margin-top:0}
+</style>
+<link rel="canonical" href="https://mastaba.fm/en/methodology.html">
+<link rel="alternate" hreflang="ar" href="https://mastaba.fm/methodology.html">
+<link rel="alternate" hreflang="en" href="https://mastaba.fm/en/methodology.html">
+<link rel="alternate" hreflang="x-default" href="https://mastaba.fm/methodology.html">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "المصطبة",
+ "alternateName": [
+  "Mastaba",
+  "mastaba.fm"
+ ],
+ "url": "https://mastaba.fm/",
+ "logo": "https://mastaba.fm/logo.png",
+ "sameAs": [
+  "https://www.instagram.com/mastabafm/",
+  "https://x.com/mastabafm",
+  "https://www.linkedin.com/company/mastabafm"
+ ]
+}
+</script>
+<meta property="og:image" content="https://cards.mastaba.fm/charts/2026-12-27.jpg?v=6c3e4564ef1d">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://cards.mastaba.fm/charts/2026-12-27.jpg?v=6c3e4564ef1d">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="bench" viewBox="0 0 120 90"><circle cx="30" cy="26" r="11"/><circle cx="60" cy="26" r="11"/><circle cx="90" cy="26" r="11"/><rect x="6" y="46" width="108" height="12" rx="3"/><rect x="18" y="58" width="10" height="24"/><rect x="92" y="58" width="10" height="24"/></symbol><symbol id="tri-up" viewBox="0 0 18 14"><path d="M9 0 18 14H0Z"/></symbol><symbol id="tri-down" viewBox="0 0 18 14"><path d="M0 0h18L9 14Z"/></symbol></svg>
+<style>
+  /* shared by every page (the header goes on every page): movement colours */
+  :root{--up:#7FD1B9;--down:#EF8A74}
+  /* the separator next to an Arabic number: a "·" there reads as ٠ */
+  .bar{color:var(--stone);opacity:.5;margin:0 .3em;font-weight:400}
+  html{scroll-padding-top:76px}
+  .sitehead{position:sticky;top:0;z-index:30;background:rgba(27,26,46,.96);border-bottom:1px solid var(--night3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .sh-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+  .sh-brand{display:flex;align-items:center;gap:10px;font-family:var(--kufi);font-weight:700;font-size:24px;line-height:1;color:var(--stone);text-decoration:none;min-height:44px;white-space:nowrap}
+  .sh-brand .bench-ico{display:block;flex:none;width:34px;height:26px}
+  .sh-brand span{transition:opacity .25s}
+  html.brand-js .sh-brand span{opacity:0}
+  html.brand-js.past-hero .sh-brand span{opacity:1}
+  .sh-links{display:flex;gap:28px;font-size:15px;font-weight:500}
+  .sh-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--mist);text-decoration:none;white-space:nowrap}
+  .sh-links a:hover{color:var(--stone)}
+  .sh-links a[aria-current],.sh-panel a[aria-current]{color:var(--lamp)}
+  .sh-mob{display:none;align-items:center;gap:8px}
+  .sh-chart{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--lamp);color:var(--night);font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
+  .sh-menu{display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--night3);border-radius:12px;background:transparent;color:var(--stone);font-size:22px;line-height:1;cursor:pointer}
+  .sh-menu[aria-expanded="true"]{border-color:var(--lamp);color:var(--lamp)}
+  .sh-panel{background:#1B1A2E;border-top:1px solid var(--night3)}
+  .sh-panel[hidden]{display:none}
+  .sh-panel a{display:flex;align-items:center;min-height:52px;padding:0 20px;border-bottom:1px solid var(--night3);color:var(--stone);font-size:17px;font-weight:600;text-decoration:none}
+  @media (max-width:719px){.sh-links{display:none}.sh-mob{display:flex}html.menu-js .sh-menu{display:inline-flex}}
+  @media (min-width:720px){.sh-panel{display:none!important}}
+</style>
+<header class="sitehead"><div class="wrap sh-bar"><a class="sh-brand" href="/en/"><svg class="bench-ico" viewBox="0 0 120 90" fill="#E8A33D" aria-hidden="true"><circle cx="30" cy="26" r="11"/><circle cx="60" cy="26" r="11"/><circle cx="90" cy="26" r="11"/><rect x="6" y="46" width="108" height="12" rx="3"/><rect x="18" y="58" width="10" height="24"/><rect x="92" y="58" width="10" height="24"/></svg><span lang="ar">المصطبة</span></a><nav class="sh-links" aria-label="Site"><a href="/en/charts/">Charts</a><a href="/en/podcast/">Directory</a><a href="/en/#how">How we count</a><a href="/en/methodology.html" aria-current="page">Rules</a><a href="/en/#podcasters">For podcasters</a><a href="/methodology.html" lang="ar" hreflang="ar">عربي</a></nav><div class="sh-mob"><a class="sh-chart" href="/en/chart/2026-12-27/">The Chart</a><button class="sh-menu" type="button" aria-expanded="false" aria-controls="sh-panel" aria-label="Menu">☰</button></div></div><nav class="sh-panel" id="sh-panel" aria-label="Menu" hidden><a href="/en/charts/">Charts</a><a href="/en/podcast/">Directory</a><a href="/en/#how">How we count</a><a href="/en/methodology.html" aria-current="page">Rules</a><a href="/en/#podcasters">For podcasters</a><a href="/methodology.html" lang="ar" hreflang="ar">عربي</a></nav></header>
+<script>
+(function(){
+  var d = document.documentElement;
+  d.classList.add('menu-js');
+  // home: the wordmark waits until the big logo is out of view
+  if (document.querySelector('.sitehead.home') && 'IntersectionObserver' in window){
+    d.classList.add('brand-js');
+    document.addEventListener('DOMContentLoaded', function(){
+      var seat = document.querySelector('.seat');
+      if (!seat) return d.classList.remove('brand-js');
+      new IntersectionObserver(function(es){ d.classList.toggle('past-hero', !es[0].isIntersecting); }).observe(seat);
+    });
+  }
+  var b = document.querySelector('.sh-menu'), p = document.getElementById('sh-panel');
+  if (!b || !p) return;
+  function set(open){ p.hidden = !open; b.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  b.addEventListener('click', function(e){ e.stopPropagation(); set(p.hidden); });
+  document.addEventListener('click', function(e){ if (!p.hidden && !p.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') set(false); });
+})();
+(function(){
+  // a [data-fit1] line (the رقم ١ streak) shrinks, down to data-fit1 px,
+  // before it wraps to a second line
+  function lines(e){ var r = document.createRange(), t = {}; r.selectNodeContents(e);
+    [].forEach.call(r.getClientRects(), function(q){ if (q.width > .1) t[Math.round(q.top)] = 1; });
+    return Object.keys(t).length; }
+  function fit(){ document.querySelectorAll('[data-fit1]').forEach(function(e){
+    e.style.fontSize = '';
+    var s = parseFloat(getComputedStyle(e).fontSize), m = +e.dataset.fit1;
+    while (lines(e) > 1 && s > m) { s -= .5; e.style.fontSize = s + 'px'; } }); }
+  document.addEventListener('DOMContentLoaded', function(){
+    (document.fonts && document.fonts.ready || Promise.resolve()).then(fit); });
+  window.addEventListener('resize', fit);
+})();
+</script>
+<main class="doc">
+<h1>How do we count?</h1>
+<p class="updated">Last updated: 22 December 2026</p>
+<p class="lead">Mastaba (المصطبة) is a weekly chart of Arabic podcasts on YouTube. These are all the rules we rank by, with no secrets. If a rule changes, we'll write here what changed and when, before we apply it.</p>
+
+<h2>The idea in one line</h2>
+<div class="box">
+<p>Every week we count <span class="rule">the views each podcast's episodes gained on YouTube during that week</span>, and rank the podcasts by that. It doesn't matter who is biggest. What matters is who was watched most this week.</p>
+</div>
+
+<h2>Where do the numbers come from?</h2>
+<p>Only from YouTube's public numbers: the view, like and comment counts anyone can see under a video. We read them every day through YouTube's official API. We don't use any private data, and we never ask anyone to sign in.</p>
+<p>YouTube only shows you today's number, so we record it every day to work out the week. We follow more than 700 podcasts.</p>
+<p>The ranking is built on <b>views</b>. Likes and comments are used only in the quality check (see below).</p>
+
+<h2>The chart week</h2>
+<ul class="list">
+<li>The week runs from <b>Friday</b> to <b>Thursday</b>.</li>
+<li>We take a reading of every episode on Thursday night at 23:30 Cairo time, and another the following Thursday night. The difference between them is the week's views.</li>
+<li>Chart #9 starts from a Friday-morning reading and ends with a Thursday-night one. From chart #10, both readings are on Thursday night.</li>
+<li>The chart is published on the <b>Sunday</b> after.</li>
+</ul>
+
+<h2>Who gets on the chart?</h2>
+<p>A podcast has to be:</p>
+<ul class="list">
+<li>A <b>conversation</b> between two or more people, with a consistent host. Lectures, monologues, readings and narration don't qualify.</li>
+<li>Published on <b>YouTube</b>, with full episodes.</li>
+<li>At least <b>3 full episodes in the last 90 days</b>, so the show is still running.</li>
+</ul>
+<p>A podcast that publishes its full episodes only on audio platforms won't appear here, and that's deliberate: we count YouTube only, and we say so plainly.</p>
+
+<h2>What counts?</h2>
+<ul class="list">
+<li><b>Full episodes only</b>: 20 minutes or more.</li>
+<li>Episodes published in the <b>last 90 days</b>.</li>
+<li>An episode published mid-week counts from zero.</li>
+<li>A live stream counts if it was a conversation episode of the podcast and it has ended.</li>
+</ul>
+<p>An episode older than 90 days drops out of the count, so a show can fall in the ranking even if its numbers didn't go down.</p>
+<div class="mviz">
+<div class="viz" role="img" aria-label="Diagram: only episodes published in the last 90 days are counted">
+<div class="win" aria-hidden="true">
+<span class="lbl today">Today</span>
+<span class="lbl edge">90 days</span>
+<span class="lbl older">Older</span>
+<div class="win-line"></div>
+<div class="win-in"></div>
+<span class="tick"></span>
+<i style="--p:5%"></i><i style="--p:19%"></i><i style="--p:33%"></i><i style="--p:50%"></i><i style="--p:66%"></i>
+<i class="old" style="--p:85%"></i><i class="old" style="--p:95%"></i>
+</div>
+<div class="legend"><span><i></i>An episode whose views count</span><span><i class="old"></i>Older than 90 days: not counted</span></div>
+</div>
+</div>
+
+<h2>What doesn't count?</h2>
+<ul class="list">
+<li>Shorts, clips and any video under 20 minutes.</li>
+<li><b>Re-uploads</b>: if the same episode was uploaded twice, it counts only once. And if another channel uploaded a copy of an episode, only the original counts.</li>
+<li><b>Compilations</b> such as "best moments" and "highlights".</li>
+<li>Episodes whose engagement is far below normal (fewer than 1 comment per 10,000 views and fewer than 5 likes per 1,000) are not counted, since that usually means views from paid ads.</li>
+<li>If one episode brings in 30% or more of a podcast's views for the week, while its comments and its likes are both a quarter or less of what that podcast's episodes usually get, that episode isn't counted that week, since that usually means paid views. We compare it with the podcast's own episodes from the last 90 days.</li>
+<li>Videos that aren't episodes, such as a live stream of a match, or vlogs.</li>
+</ul>
+
+<h2>Channels with more than one podcast</h2>
+<p>If one channel publishes several podcasts, <b>each podcast counts on its own</b> and gets its own place. The channel itself is not on the chart.</p>
+
+<h2>The quality check</h2>
+<p>Sometimes an episode gets far more views than the podcast's normal level, while its comments are far below the usual. That usually means views coming from paid ads, not from an audience that engages.</p>
+<p>In that case <b>we don't remove the episode</b>, and we don't accuse anyone of anything. We count its views only up to a reasonable ceiling compared with the podcast's normal level, and the excess above it isn't counted. Episodes that genuinely take off show the engagement to match, so they aren't affected.</p>
+
+<h2>New podcasts on المصطبة</h2>
+<p>Any podcast we add joins the chart from the first full week we've followed it from start to finish, so the count is fair.</p>
+
+<h2>The chart's sections</h2>
+<div class="box">
+<p><b>Top 20</b>: the 20 podcasts that gained the most views this week.</p>
+<p><b>Rising</b>: the board shows the 10 shows with the highest growth over their own four-week average. Who is growing, not who is biggest. So that the board introduces new names, shows in this week's Top 20 don't enter it. And a show's average over the past four weeks must be at least five thousand views a week, so that a very small show can't top the board with a jump from small numbers. It must also have gained at least ten thousand views this week, and we must have followed it for all four of those weeks.</p>
+<p><b>Episode of the Week</b>: the episode with the most views in its first 7 days, among the episodes published the week before.</p>
+</div>
+<p>Next to every podcast in the Top 20:</p>
+<ul class="tags">
+<li class="up">▲ Up</li>
+<li class="down">▼ Down</li>
+<li><span class="same">–</span> No change</li>
+<li>NEW</li>
+<li>BACK</li>
+<li>Weeks on chart</li>
+<li class="streak">🔥 consecutive weeks at No. 1</li>
+</ul>
+<p>In Rising we compare every show <b>with itself</b>: this week against its usual. A small show having its best week can come ahead of a big show having an ordinary one. The Top 20 is different: it counts the views as they are.</p>
+<div class="mviz">
+<div class="viz" role="img" aria-label="Diagram: a small show did 3 times its usual, a big show had an ordinary week">
+<div class="bars" aria-hidden="true">
+<div>
+<div class="who"><span>Small show</span><em class="up"><svg fill="currentColor"><use href="#tri-up"/></svg>3× its usual</em></div>
+<div class="bar norm"><b style="--w:18%"></b></div>
+<div class="bar week hot"><b style="--w:54%"></b></div>
+</div>
+<div>
+<div class="who"><span>Big show</span><em style="color:var(--mist)">An ordinary week</em></div>
+<div class="bar norm"><b style="--w:88%"></b></div>
+<div class="bar week"><b style="--w:90%"></b></div>
+</div>
+<div class="k"><span><i></i>Its usual</span><span><i class="w"></i>This week</span></div>
+</div>
+<p class="viz-cap">In the Top 20 the big show comes out on top. In Rising, the small one.</p>
+</div>
+</div>
+
+<h2 id="words">The words you'll see</h2>
+<p>"On the bench" (<span lang="ar">على المصطبة</span>) means on the chart. And the rest:</p>
+<div class="glossary">
+<div class="vocab">
+<div class="term feature">
+<svg class="bench-ico" fill="#1B1A2E" aria-hidden="true"><use href="#bench"/></svg>
+<div><div class="tok">No. 1 on the chart</div><p>The show whose views grew more than any other show's this week.</p></div>
+</div>
+<div class="term"><div class="tok">On the chart</div><p>In this week's chart.</p></div>
+<div class="term"><div class="tok"><span class="new">NEW</span> First time on the chart</div><p>The show's first week on the chart.</p></div>
+<div class="term"><div class="tok">5 weeks on chart</div><p>It has been on the chart for 5 weeks in total, even if not in a row.</p></div>
+<div class="term"><div class="tok up"><svg class="arrow" fill="currentColor" aria-hidden="true"><use href="#tri-up"/></svg>Up 3</div><p>Up 3 places from last week.</p></div>
+<div class="term"><div class="tok down"><svg class="arrow" fill="currentColor" aria-hidden="true"><use href="#tri-down"/></svg>Down 2</div><p>Down 2 places from last week.</p></div>
+<div class="term risers"><div class="tok">Rising</div><p>The 10 shows with the highest growth over their own four-week average, even small ones.</p></div>
+</div>
+</div>
+
+<h2>Money and the ranking</h2>
+<div class="box">
+<p><span class="rule">No one can pay to appear on the chart or to change their place. Ever.</span> If one day we have sponsors or ads, that will never touch the ranking.</p>
+</div>
+
+<h2>What we don't claim</h2>
+<p>المصطبة doesn't say who is "most listened to" or "most popular". We measure one clear thing: public YouTube views in one week. A podcast may have a large audience on Spotify or Apple Podcasts, and that's something we don't see.</p>
+
+<h2>If you find a mistake</h2>
+<p>We can make mistakes. If an episode was counted wrongly, or a podcast was put in the wrong place, write to us at <a href="mailto:hello@mastaba.fm" class="mono">hello@mastaba.fm</a>. If the mistake is confirmed, we'll fix it and say so publicly.</p>
+
+<h2>Have a podcast?</h2>
+<p>If your podcast is on YouTube, meets the rules above and you can't find it here, suggest it:</p>
+<p><a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfzca70vh5PorwZOfwQu7xdxq8d9N9qb4y_RkxQC0uxKgO-Jg/viewform">Suggest your podcast</a></p>
+
+<h2>Changelog</h2>
+<ul class="list log">
+<li><b>22 December 2026</b>: weekly readings move from Friday morning to Thursday 23:30 Cairo time, from chart #9. From chart #10, both readings are on Thursday night.</li>
+<li><b>22 December 2026</b>: a clarification on Rising: the minimum of ten thousand views in the week, and the rule that we must have followed the show for the previous four weeks, were already applied but not written here. No chart changes.</li>
+<li><b>4 December 2026</b>: an episode that brings in a large share of a podcast's weekly views with far less engagement than that podcast usually gets is not counted, from chart #7.</li>
+<li><b>8 November 2026</b>: episodes whose engagement is far below normal are not counted, from chart #2.</li>
+<li><b>23 October 2026</b>: Rising: shows in the Top 20 don't enter it, and the average over the past four weeks must be at least five thousand views a week.</li>
+<li><b>8 October 2026</b>: the first version of the rules.</li>
+</ul>
+
+</main>
+<footer>
+  <div class="wrap foot">
+    <div class="foot-brand"><svg class="bench-ico" fill="#E8A33D" aria-hidden="true"><use href="#bench"/></svg><span class="w" lang="ar">المصطبة</span><span class="mono">mastaba.fm</span></div>
+    <nav aria-label="Links">
+      <a href="/en/methodology.html" aria-current="page">Methodology</a>
+      <a href="/en/charts/">Charts</a><a href="/en/podcast/">Directory</a>
+      <a href="/en/privacy.html">Privacy</a>
+      <a href="/en/terms.html">Terms</a>
+      <a href="/en/press.html">Press</a>
+      <a href="https://www.instagram.com/mastabafm/" rel="me">Instagram</a>
+      <a href="https://www.linkedin.com/company/mastabafm" rel="me">LinkedIn</a>
+      <a href="https://x.com/mastabafm" rel="me">X</a>
+      <a href="mailto:hello@mastaba.fm" class="mono">hello@mastaba.fm</a>
+    </nav>
+    <small>© 2026 <span lang="ar">المصطبة</span> · Cairo</small>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "17a9967d422546b899205666ade42629"}'></script>
+</body>
+</html>
